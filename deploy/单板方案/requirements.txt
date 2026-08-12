@@ -1,0 +1,15 @@
+# 潜叶蝇检测系统 - 单板方案依赖
+# 一块树莓派完成推理+控制+Web图传
+
+# Web 服务
+flask>=3.0
+
+# 推理
+onnxruntime>=1.15
+
+# 图像处理
+opencv-python-headless>=4.8
+numpy>=1.24
+
+# GPIO (树莓派硬件控制)
+RPi.GPIO>=0.7.0

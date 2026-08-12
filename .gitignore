@@ -1,0 +1,42 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ===== 编辑器 / 系统 / 工具 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+Desktop.ini
+.claude/
+
+# ===== 数据集（2.4GB，不入库，可后续用 Releases 发布） =====
+datasets/
+
+# ===== 离线依赖包 =====
+dependencies/
+dependencies_pib/
+*.whl
+*.tar.gz
+
+# ===== 训练输出 / 历史归档（主部署模型保留于 deploy/电脑端/model/） =====
+outputs/
+_归档/
+
+# ===== 预训练权重（可自行从 Ultralytics 下载） =====
+deploy/电脑端/yolov8n.pt
+
+# ===== 部署目录内的模型副本（避免重复，主模型已入仓） =====
+deploy/树莓派端/runs/
+deploy/单板方案/model/
+
+# ===== 临时文件 =====
+*.tmp

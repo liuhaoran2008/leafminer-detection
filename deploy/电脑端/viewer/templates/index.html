@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潜叶蝇检测 · 结果查看系统</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">🐛</span>
+    <div>
+      <h1>潜叶蝇智能检测 · 结果查看系统</h1>
+      <p class="sub">树莓派推理 → 电脑端查看 · 支持复核与导出</p>
+    </div>
+  </div>
+  <div class="status"><span id="connDot"></span><span id="connText">连接中</span></div>
+</header>
+
+<main>
+  <!-- 统计面板 -->
+  <section class="cards" id="statsCards">
+    <div class="card"><div class="num" id="statTotal">-</div><div class="lbl">总检测次数</div></div>
+    <div class="card"><div class="num" id="statDet">-</div><div class="lbl">检出虫道数</div></div>
+    <div class="card"><div class="num" id="statAcc">-</div><div class="lbl">复核准确率</div></div>
+    <div class="card"><div class="num" id="statPending">-</div><div class="lbl">待复核</div></div>
+  </section>
+
+  <!-- 筛选与导出 -->
+  <section class="toolbar">
+    <div class="filters">
+      <label>置信度阈值
+        <input type="range" id="confRange" min="10" max="90" step="5">
+        <span id="confVal"></span>
+      </label>
+      <label>状态
+        <select id="statusSel">
+          <option value="">全部</option>
+          <option value="pending">待复核</option>
+          <option value="confirmed">已确认</option>
+          <option value="false_alarm">误检</option>
+        </select>
+      </label>
+      <label>设备
+        <select id="deviceSel"><option value="">全部</option></select>
+      </label>
+      <button id="refreshBtn" class="btn">刷新</button>
+    </div>
+    <div class="exports">
+      <button class="btn" data-export="csv">导出 CSV</button>
+      <button class="btn" data-export="json">导出 JSON</button>
+      <button class="btn" data-export="images">导出图片包</button>
+    </div>
+  </section>
+
+  <!-- 图表 -->
+  <section class="charts">
+    <div class="chart-box"><canvas id="dailyChart"></canvas><p class="chart-title">每日检测次数</p></div>
+    <div class="chart-box"><canvas id="confChart"></canvas><p class="chart-title">置信度分布</p></div>
+  </section>
+
+  <!-- 历史列表 -->
+  <section class="list" id="resultList">
+    <div class="list-head"><span>共 <b id="listTotal">0</b> 条记录</span><span id="listNav"></span></div>
+    <div id="items"></div>
+    <div class="empty" id="emptyBox" style="display:none">暂无检测结果，等待树莓派上报…</div>
+  </section>
+</main>
+
+<template id="itemTpl">
+  <div class="item">
+    <div class="item-img"><img alt="标注图"></div>
+    <div class="item-info">
+      <div class="row1">
+        <span class="time"></span>
+        <span class="device"></span>
+        <span class="badge status-badge"></span>
+      </div>
+      <div class="row2">检出 <b class="det"></b> 处 · 最高置信度 <b class="conf"></b></div>
+      <div class="note-box"></div>
+      <div class="actions">
+        <button class="btn small ok" data-status="confirmed">确认检出</button>
+        <button class="btn small no" data-status="false_alarm">标记误检</button>
+        <button class="btn small reset" data-status="pending">重置</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

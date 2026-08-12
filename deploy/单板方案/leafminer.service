@@ -1,0 +1,31 @@
+[Unit]
+Description=潜叶蝇检测系统 - Web 服务器
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# 以普通用户运行
+User=lhr
+Group=lhr
+
+# 工作目录
+WorkingDirectory=/home/lhr/Desktop/单板方案
+
+# 直接调用 venv 中的 Python（绕过 shell 脚本，避免扩展问题）
+# 硬件就绪后去掉 --no-gpio
+ExecStart=/home/lhr/Desktop/单板方案/.venv/bin/python3 main_pi.py --source 0 --no-gpio
+
+# 崩溃后自动重启
+Restart=on-failure
+RestartSec=5
+
+# 日志输出到文件
+StandardOutput=append:/home/lhr/Desktop/单板方案/server.log
+StandardError=append:/home/lhr/Desktop/单板方案/server.log
+
+LogRateLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

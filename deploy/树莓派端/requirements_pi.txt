@@ -1,0 +1,15 @@
+# 潜叶蝇检测系统 - 树莓派依赖清单
+# 用于 pip download 或 pip install
+# 使用方式：pip install -r requirements_pi.txt
+
+# Web 服务
+flask>=3.0,<4.0
+
+# 图像处理（树莓派上推荐 headless 版，更轻量）
+opencv-python-headless>=4.8,<5.0
+
+# ONNX 推理
+onnxruntime>=1.15,<2.0
+
+# 基础依赖（以上包的公共依赖）
+numpy>=1.24,<2.0

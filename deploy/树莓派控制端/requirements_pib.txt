@@ -1,0 +1,17 @@
+# ====================================================
+# 潜叶蝇检测系统 - Pi B (控制端) 依赖清单
+# ====================================================
+#
+# 说明：
+# Pi B 控制端主要使用 Python 标准库，第三方依赖极少。
+# RPi.GPIO 是树莓派官方 GPIO 库，通常已预装在
+# Raspberry Pi OS 中，无需额外安装。
+#
+# 安装方式：
+#   pip install -r requirements_pib.txt
+#
+# 离线安装：
+#   pip install --no-index --find-links=dependencies_pib/ -r requirements_pib.txt
+# ====================================================
+
+RPi.GPIO>=0.7.0
